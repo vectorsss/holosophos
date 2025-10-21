@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     PORT: int = 5055
     WORKSPACE_DIR: str = "./workdir"
 
+    # Paper revision workflow settings
+    MAX_REVISIONS: int = 3  # Maximum automatic agent revisions before handoff to user
+
     VERBOSITY_LEVEL: int = logging.INFO
 
     MANAGER_MAX_ITERATIONS: int = 100
@@ -28,7 +31,6 @@ class Settings(BaseSettings):
         "bash",
         "text_editor",
         "describe_image",
-        "speech_to_text",
     )
 
     LIBRARIAN_MAX_ITERATIONS: int = 150
@@ -107,6 +109,28 @@ class Settings(BaseSettings):
         "bash",
         "text_editor",
         "describe_image",
+    )
+
+    # Mathematician agent settings
+    MATHEMATICIAN_MAX_ITERATIONS: int = 100
+    MATHEMATICIAN_PLANNING_INTERVAL: int = 9
+    MATHEMATICIAN_TOOLS: Sequence[str] = (
+        "web_search",
+        "visit_webpage",
+        "document_qa",
+        "text_editor",
+        "bash",
+        "describe_image",
+        "arxiv_search",
+        "arxiv_download",
+    )
+
+    # Feedback parser agent settings (for user feedback processing)
+    FEEDBACK_PARSER_MAX_ITERATIONS: int = 30
+    FEEDBACK_PARSER_PLANNING_INTERVAL: int = 5
+    FEEDBACK_PARSER_TOOLS: Sequence[str] = (
+        "text_editor",
+        "bash",
     )
 
     model_config = SettingsConfigDict(

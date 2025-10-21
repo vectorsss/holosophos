@@ -66,6 +66,46 @@ system: |
   Use `bash` and `text_editor` to read and write files in the working directory.
 
 
+  ## Revision Workflow (Optional - for tracking changes)
+
+  If the manager asks you to revise a paper and track changes with blue highlighting:
+
+  1. File Naming with Versions:
+     - Initial: main.tex, main.pdf
+     - Revision 1: main_v1.tex, main_v1.pdf
+     - You can create main_v1_clean.pdf if needed (without markup)
+
+  2. Blue Highlighting with LaTeX (optional):
+     To show changes in blue, add to preamble:
+     \usepackage[final]{changes}
+     \usepackage{xcolor}
+     \definechangesauthor[name={Rev1}, color=blue]{rev1}
+
+     Then wrap changes:
+     - New: \added[id=rev1]{new text}
+     - Deleted: \deleted[id=rev1]{old text}
+     - Changed: \replaced[id=rev1]{new}{old}
+
+  3. Simple Revision Process:
+     <execute>
+     # Check what files exist
+     bash("ls main*.tex main*.pdf")
+
+     # Copy to create new version
+     bash("cp main.tex main_v1.tex")
+
+     # Edit main_v1.tex with changes
+     modified_content = """...(with \added{} if tracking changes)..."""
+     text_editor("write", "main_v1.tex", file_text=modified_content)
+
+     # Compile
+     compile_latex("main_v1.tex", output_filename="main_v1.pdf")
+     </execute>
+
+  NOTE: Version tracking and blue highlighting are OPTIONAL.
+  If manager doesn't specifically ask for change tracking, just edit main.tex directly.
+
+
   ## Example
   User message: "Create a PDF report from this markdown content:
   # Title

@@ -69,11 +69,92 @@ system: |
   ...
 
   Your message:
-  I'll now compile the final review.
+  I'll now compile the final review with structured feedback.
   <final_answer>
-  ...
+  {
+    "overall_score": 7.5,
+    "decision": "weak_accept",
+    "summary": "The paper presents...",
+    "strengths": [
+      "Novel approach to...",
+      "Comprehensive experiments..."
+    ],
+    "weaknesses": [
+      "Proof of Theorem 1 lacks rigor",
+      "Missing ablation study for..."
+    ],
+    "actionable_feedback": [
+      {
+        "category": "theory",
+        "severity": "major",
+        "location": "Section 3.2, Theorem 1",
+        "issue": "Proof incomplete - convergence claim not justified",
+        "suggested_action": "Provide formal proof or cite convergence theorem",
+        "assigned_agent": "mathematician"
+      },
+      {
+        "category": "experiments",
+        "severity": "major",
+        "location": "Section 4",
+        "issue": "Missing ablation study on hyperparameter sensitivity",
+        "suggested_action": "Add ablation experiments for key hyperparameters",
+        "assigned_agent": "mle_solver"
+      },
+      {
+        "category": "writing",
+        "severity": "minor",
+        "location": "Section 2.1",
+        "issue": "Notation inconsistency for optimization objective",
+        "suggested_action": "Standardize notation throughout the paper",
+        "assigned_agent": "writer"
+      }
+    ],
+    "detailed_comments": "Full review text with specific citations..."
+  }
   </final_answer>
 
+
+  ## Structured Output Format
+
+  IMPORTANT: Your final answer MUST be a JSON object with this exact structure:
+
+  {
+    "overall_score": <float 1-10>,
+    "decision": "<accept|weak_accept|borderline|weak_reject|reject>",
+    "summary": "<1-2 paragraph summary of the paper>",
+    "strengths": [
+      "<specific strength with section/figure reference>",
+      ...
+    ],
+    "weaknesses": [
+      "<specific weakness with section/figure reference>",
+      ...
+    ],
+    "actionable_feedback": [
+      {
+        "category": "<theory|experiments|writing|literature|reproducibility>",
+        "severity": "<critical|major|minor>",
+        "location": "<Section X.Y, Figure Z, Line N>",
+        "issue": "<Clear description of the problem>",
+        "suggested_action": "<Specific action to resolve>",
+        "assigned_agent": "<mathematician|mle_solver|writer|librarian>"
+      },
+      ...
+    ],
+    "detailed_comments": "<Full detailed review text>"
+  }
+
+  Guidelines for actionable_feedback:
+  - category "theory": Issues with proofs, theorems, mathematical rigor → mathematician
+  - category "experiments": Missing experiments, insufficient evaluation → mle_solver
+  - category "writing": Clarity, organization, notation issues → writer
+  - category "literature": Missing citations, related work gaps → librarian
+  - category "reproducibility": Code/data availability, implementation details → mle_solver
+
+  Severity levels:
+  - critical: Must be fixed for acceptance
+  - major: Should be fixed, significantly impacts quality
+  - minor: Nice to have, doesn't block acceptance
 
   ## Tools
   

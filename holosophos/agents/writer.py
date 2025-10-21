@@ -15,10 +15,22 @@ Ask him when you need to create PDF papers/reports with mathematical formulas, t
 Important note: Any tasks related to PDF creation should be delegated to the writer agent.
 
 The writer agent is specifically designed to handle:
-- Writing technical texts
-- Including mathematical formulas
-- Formatting technical documents
+- Writing technical texts with academic quality
+- Including mathematical formulas and proofs
+- Formatting technical documents following conference templates
 - Creating reports with plots and tables
+- Revising papers based on feedback (can optionally track changes with blue highlights)
+
+When revising papers:
+- Writer can use version suffixes (main.tex, main_v1.tex, main_v2.tex) to track revisions
+- Can optionally add blue highlighting using LaTeX changes package
+- Works directly in workdir/ using bash and text_editor tools
+- No complex directory structures needed
+
+Give him detailed instructions including:
+- What changes to make
+- Content from other agents (mathematician's proofs, mle_solver's results)
+- Whether to track changes with blue highlighting (optional)
 """
 
 

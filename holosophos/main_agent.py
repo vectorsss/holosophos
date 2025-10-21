@@ -18,6 +18,8 @@ from holosophos.agents import (
     get_writer_agent,
     get_proposer_agent,
     get_reviewer_agent,
+    get_mathematician_agent,
+    get_feedback_parser_agent,
 )
 
 
@@ -27,7 +29,7 @@ MCP_CONFIG = {
         "mle_kit": {"url": settings.MLE_KIT_MCP_URL, "transport": "streamable-http"},
     }
 }
-AGENTS = ("librarian", "mle_solver", "writer", "proposer", "reviewer")
+AGENTS = ("librarian", "mle_solver", "writer", "proposer", "reviewer", "mathematician", "feedback_parser")
 
 
 def compose_main_agent(
@@ -84,8 +86,30 @@ def compose_main_agent(
         planning_interval=settings.REVIEWER_PLANNING_INTERVAL,
         tools=settings.REVIEWER_TOOLS,
     )
+    mathematician_agent = get_mathematician_agent(
+        model=model,
+        max_iterations=settings.MATHEMATICIAN_MAX_ITERATIONS,
+        verbosity_level=verbosity_level,
+        planning_interval=settings.MATHEMATICIAN_PLANNING_INTERVAL,
+        tools=settings.MATHEMATICIAN_TOOLS,
+    )
+    feedback_parser_agent = get_feedback_parser_agent(
+        model=model,
+        max_iterations=settings.FEEDBACK_PARSER_MAX_ITERATIONS,
+        verbosity_level=verbosity_level,
+        planning_interval=settings.FEEDBACK_PARSER_PLANNING_INTERVAL,
+        tools=settings.FEEDBACK_PARSER_TOOLS,
+    )
     prompts = PromptStorage.load(PROMPTS_DIR_PATH / "system.yaml")
-    agents = (librarian_agent, mle_solver_agent, writer_agent, proposer_agent, reviewer_agent)
+    agents = (
+        librarian_agent,
+        mle_solver_agent,
+        writer_agent,
+        proposer_agent,
+        reviewer_agent,
+        mathematician_agent,
+        feedback_parser_agent,
+    )
     managed_agents = [agent for agent in agents if agent.name in included_agents]
     if tools is None:
         tools = settings.MANAGER_TOOLS

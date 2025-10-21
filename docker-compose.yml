@@ -4,13 +4,15 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: holosophos
+    restart: unless-stopped
     environment:
       - CODEARKT_EXECUTOR_URL=http://executor:8000
       - ACADEMIA_MCP_URL=http://academia:${ACADEMIA_PORT:-5056}/mcp
       - MLE_KIT_MCP_URL=http://mle_kit:${MLE_KIT_PORT:-5057}/mcp
       - PHOENIX_URL=http://phoenix:6006
-      - MODEL_NAME=deepseek/deepseek-chat-v3.1
+      - MODEL_NAME=${MODEL_NAME:-deepseek/deepseek-chat-v3.1}
       - WORKSPACE_DIR=/workdir
+      - MAX_REVISIONS=${MAX_REVISIONS:-3}
     volumes:
       - ./workdir:/workdir
     env_file:
@@ -66,7 +68,7 @@ services:
 
   academia:
     image: phoenix120/academia_mcp:1.11.3
-    command: ["python", "-m", "academia_mcp", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "${ACADEMIA_PORT:-5056}"]
+    command: ["uv", "run", "-m", "academia_mcp", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "${ACADEMIA_PORT:-5056}"]
     ports:
       - "${ACADEMIA_PORT:-5056}:${ACADEMIA_PORT:-5056}"
     healthcheck:
@@ -83,7 +85,7 @@ services:
 
   mle_kit:
     image: phoenix120/mle_kit_mcp:1.2.8
-    command: ["python", "-m", "mle_kit_mcp", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "${MLE_KIT_PORT:-5057}"]
+    command: ["uv", "run", "-m", "mle_kit_mcp", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "${MLE_KIT_PORT:-5057}"]
     ports:
       - "${MLE_KIT_PORT:-5057}:${MLE_KIT_PORT:-5057}"
     environment:
